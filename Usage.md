@@ -1,27 +1,24 @@
-##Usage:
-1. Installing Php (no server only Php):
+1. Installing Python3 and needed modules:
  * Can be installed on Debian and Ubuntu and other Linux distribution that use 'apt' like this:
  ```
- $ sudo apt install php
+ # apt install python3 python3-dev python3-pip libxml2-dev libxslt1-dev zlib1g-dev
+ # pip3 install pyquery argparse
  ```
-
-2. You have to download the file "downloader.php" (I think the fastest way is copy paste)
-
-3. Set the variables:
- * Open download.php with a text editor
- * Open the first page of the comic, you want to download. If your url looks something like this "https://tapastic.com/episode/(number)", you have to write this number in $url, otherwise scroll down and back up, your url should now be changed. (Example: 'https://tapastic.com/episode/2141' => $url = '2141')
- * Set $comic to the name of your comic (This only for naming the images, you could set it to anything! But don't leave it empty!)
- * *(optional)* You can set the path to the folder, where the images wil be saved. If you keep it as it is, it will generate a subfolder with the name of $comic.
-
-4. Run the "downloader.php"!
- * Open a terminal, go to your folder with "downloder.php" (Example ```cd downloads```)
- * Run the "downloader.php"
+ * On Arch/Antergos:
  ```
- $ php downloader.php
+ # pacman -S python python-pip
+ # pip install pyquery argparse
  ```
- * Now this can take a while, this depends on your internet connection and the size of the comic.
- 
-5. Update downloaded content:
- * If you now run the script again, it will only update from the last page downloaded. This is saved in the file "updaterLast.php" in $path. If you like to download the comic again, you have to delet this file.
-
-Sorry for Windows users, but I don't know how you can use Php on Windows (it's possible!). If someone knows this, feel free to write it down here!
+ + If someone got it running on another OS, please let me know!
+2. Get input link
+ * Go to the comic you want to download (any page)
+ * Rightclick on the comic name in the upper left corner and select "Copy linkaddress" (Or similar) or just use the name behind series in the url.
+ * Examples: `https://tapas.io/series/Erma`, `RavenWolf`, ...
+3. Start the download
+ * Usage of `tapas-dl.py`:
+ ```
+ $ tapas-dl.py [-h/--help] [-f/--force] [-v/--verbose] URL/name [URL/name ...]
+ ```
+ * The script will create an folder with the name and urlName (`name [urlName]`) of the comic in the current shell location (like git) and download all images of the comic into it.
+ * If the script finds an folder with the name of the comic, it will only update, this can be disabled with `-f/--force`.
+ * To get the verbose output use `-v/--verbose`.
