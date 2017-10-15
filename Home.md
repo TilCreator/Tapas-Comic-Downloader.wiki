@@ -1,1 +1,1 @@
-This is a downloader to download and update whole comics from Tapastic.com! (Not official)
+This is a downloader to download and update whole comics from [tapas.io](https://tapas.io)! (Not official)
